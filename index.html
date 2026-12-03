@@ -149,7 +149,7 @@ function showAuthUI(loggedIn, user) {
         <span style="font-size:11px;color:var(--text3)">💾 Dados locais apenas</span>
       </div>
       <button onclick="fbSignIn()" style="font-size:11px;font-weight:600;background:white;color:#1a1a1a;border:none;border-radius:var(--rs);padding:5px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px">
-        <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.920 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
         Entrar com Google
       </button>`;
     bar.style.background = 'var(--bg2)';
@@ -241,6 +241,8 @@ button{touch-action:manipulation}
 .seg .sg{flex:1;padding:9px;border-radius:11px;border:none;background:none;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
 .seg .sg:active{transform:scale(.97)}
 .seg .sg.on{background:var(--bg4);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 0 0 1px var(--border2)}
+.seg .sg.on.inc{color:var(--green)}
+.seg .sg.on.exp{color:var(--red)}
 
 /* CHART AREAS */
 .chartbox{background:linear-gradient(180deg,var(--bg2),#131315);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
@@ -458,6 +460,10 @@ button{touch-action:manipulation}
     </div>
   </div>
   <div class="pc">
+    <div class="seg" id="lanc-tipo-seg">
+      <button class="sg inc" id="lt-income" onclick="setLancTipo('income')">↑ Receitas</button>
+      <button class="sg exp" id="lt-expense" onclick="setLancTipo('expense')">↓ Despesas</button>
+    </div>
     <div id="st-summary" class="st-summary"></div>
     <div class="ftabs" id="lanc-tabs"></div>
     <div class="sortbar">
@@ -498,7 +504,7 @@ button{touch-action:manipulation}
     <div class="sb-ct" id="sb-ct">0 selecionados</div>
     <div class="sb-sum" id="sb-sum">R$ 0,00</div>
   </div>
-  <button style="background:var(--gdim);color:var(--green);border:1px solid rgba(74,222,128,.35)" onclick="marcarSelecionados(true)">✓ Pagar</button>
+  <button id="sb-pagar" style="background:var(--gdim);color:var(--green);border:1px solid rgba(74,222,128,.35)" onclick="marcarSelecionados(true)">✓ Pagar</button>
   <button style="background:var(--bg4);color:var(--text2);border:1px solid var(--border)" onclick="limparSelecao()">✕</button>
 </div>
 
@@ -676,6 +682,13 @@ button{touch-action:manipulation}
         <span class="chip" id="edit-st-aberto" onclick="setEditPago(false)">⏳ Em aberto</span>
       </div>
     </div>
+    <div class="fg" id="edit-escopo-row" style="display:none">
+      <label class="fl">Aplicar alteração em</label>
+      <div class="chips">
+        <span class="chip on" id="edit-esc-um" onclick="setEditEscopo('um')">Só este</span>
+        <span class="chip" id="edit-esc-prox" onclick="setEditEscopo('prox')">Este e os próximos</span>
+      </div>
+    </div>
     <div id="edit-tx-info" style="display:none;background:var(--bdim);border:1px solid rgba(96,165,250,.2);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--blue);line-height:1.5"></div>
     <button class="bsub" onclick="salvarEditTx()">Salvar alteração</button>
     <button onclick="delTxFromEdit()" style="width:100%;margin-top:8px;background:var(--rdim);border:1px solid rgba(248,113,113,.3);border-radius:var(--rs);padding:11px;color:var(--red);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">🗑 Excluir lançamento</button>
@@ -691,6 +704,13 @@ button{touch-action:manipulation}
       <div style="font-size:16px;font-weight:600;margin-bottom:6px">Excluir lançamento?</div>
       <div id="del-desc" style="font-size:13px;color:var(--text2);margin-bottom:4px"></div>
       <div id="del-val" style="font-size:18px;font-weight:700;font-family:'DM Mono',monospace;color:var(--red);margin-top:4px"></div>
+    </div>
+    <div id="del-escopo-row" style="display:none;margin-bottom:10px">
+      <div class="chips" style="justify-content:center;margin-bottom:8px">
+        <span class="chip on" id="del-esc-um" onclick="setDelEscopo('um')">Só este</span>
+        <span class="chip" id="del-esc-prox" onclick="setDelEscopo('prox')">Este e os próximos</span>
+      </div>
+      <div id="del-esc-info" style="font-size:11px;color:var(--text3);text-align:center;line-height:1.5"></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button onclick="document.getElementById('del-overlay').classList.remove('on')" style="flex:1;background:var(--bg4);border:1px solid var(--border);border-radius:var(--rs);padding:12px;font-size:14px;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif">Cancelar</button>
@@ -800,7 +820,8 @@ button{touch-action:manipulation}
     <div id="fixos-list"></div>
     <button class="bsub" onclick="criarFixosSelecionados()">Criar lançamentos selecionados</button>
   </div>
-</div><script>
+</div>
+<script>
 // ═══════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════
@@ -934,17 +955,32 @@ function guessCat(desc, tipo) {
 function txEmoji(t) { return catDef(t.type, catOf(t)).emoji || (t.type==='income'?'💵':'📦'); }
 
 // ═══════════════════════════════════════════
-//  STATUS (pago / pendente / atrasado)
+//  STATUS (pago / pendente / atrasado) — despesas E receitas
 // ═══════════════════════════════════════════
 function statusOf(t) {
-  if(t.type !== 'expense') return null;
   if(t.pago) return 'pago';
   return t.date < todayISO() ? 'atrasado' : 'pendente';
 }
-const ST_LABEL = { pago:'Pago', pendente:'Pendente', atrasado:'Atrasado' };
+const ST_LABEL   = { pago:'Pago',     pendente:'Pendente',  atrasado:'Atrasado' };
+const ST_LABEL_I = { pago:'Recebido', pendente:'A receber', atrasado:'Atrasado' };
+function stLabel(t) { return (t.type==='income' ? ST_LABEL_I : ST_LABEL)[statusOf(t)]; }
+
+// Receitas passaram a ter status. As antigas (sem marcação) com data até hoje
+// são consideradas recebidas — feito uma única vez por lançamento (flag recOk).
+function migrarReceitas() {
+  const hoje = todayISO();
+  let n = 0;
+  D.transactions.forEach(t => {
+    if(t.type!=='income' || t.recOk) return;
+    if(!t.pago && t.date<=hoje) t.pago = true;
+    t.recOk = true; n++;
+  });
+  if(n) save();
+}
 
 // Migra os "pagos" antigos (por descrição) para a flag por lançamento
 function migratePagos() {
+  migrarReceitas();
   if(D.pagMigrated) return;
   if(D.pagamentos && Object.keys(D.pagamentos).length) {
     D.transactions.forEach(t => {
@@ -1177,7 +1213,7 @@ function renderDonut() {
   const inc = sumInc(txs), exp = sumExp(txs), bal = inc-exp;
   const byConta = {};
   txs.filter(t=>t.type==='expense').forEach(t=>{ byConta[t.conta]=(byConta[t.conta]||0)+t.value; });
-    const entries = Object.entries(byConta).sort((a,b)=>b[1]-a[1]);
+  const entries = Object.entries(byConta).sort((a,b)=>b[1]-a[1]);
   if(dashSelConta && !entries.some(([c])=>c===dashSelConta)) dashSelConta = null;
 
   document.getElementById('dc-lbl').textContent = 'Saldo do mês';
@@ -1302,29 +1338,46 @@ function renderEvo() {
 }
 
 // ═══════════════════════════════════════════
-//  ABA CONTAS — lista, status, seleção com soma
+//  ABA CONTAS — Receitas | Despesas, status, seleção com soma
 // ═══════════════════════════════════════════
 let lancFilter = 'all';
 let lancSort = 'data';
 let statusFilter = 'all';
 let selectedIds = new Set();
+let lancTipo = localStorage.getItem('fin_lancTipo')==='income' ? 'income' : 'expense';
 
 function renderLanc() {
   migratePagos();
+  renderLancTipo();
   renderStSummary();
   buildLancTabs();
   applyLancList();
   renderSelBar();
 }
 
+function renderLancTipo() {
+  document.getElementById('lt-income').classList.toggle('on', lancTipo==='income');
+  document.getElementById('lt-expense').classList.toggle('on', lancTipo==='expense');
+}
+function setLancTipo(tp) {
+  if(lancTipo===tp) return;
+  lancTipo = tp;
+  localStorage.setItem('fin_lancTipo', tp);
+  selectedIds.clear();
+  statusFilter = 'all';
+  renderLanc();
+}
+function lancTxsTipo() { return monthTx(cY,cM).filter(t=>t.type===lancTipo); }
+
 function renderStSummary() {
-  const exps = monthTx(cY,cM).filter(t=>t.type==='expense');
+  const txs = lancTxsTipo();
   const g = {pago:{v:0,c:0}, pendente:{v:0,c:0}, atrasado:{v:0,c:0}};
-  exps.forEach(t=>{ const s=statusOf(t); g[s].v+=t.value; g[s].c++; });
+  txs.forEach(t=>{ const s=statusOf(t); g[s].v+=t.value; g[s].c++; });
+  const L = lancTipo==='income' ? ST_LABEL_I : ST_LABEL;
   const cfg = [
-    {k:'atrasado', lbl:'Atrasado', cor:'var(--red)',   bg:'rgba(248,113,113,.07)', bd:'rgba(248,113,113,.25)'},
-    {k:'pendente', lbl:'Pendente', cor:'var(--blue)',  bg:'rgba(96,165,250,.07)',  bd:'rgba(96,165,250,.25)'},
-    {k:'pago',     lbl:'Pago',     cor:'var(--green)', bg:'rgba(74,222,128,.07)',  bd:'rgba(74,222,128,.25)'},
+    {k:'atrasado', lbl:L.atrasado, cor:'var(--red)',   bg:'rgba(248,113,113,.07)', bd:'rgba(248,113,113,.25)'},
+    {k:'pendente', lbl:L.pendente, cor:'var(--blue)',  bg:'rgba(96,165,250,.07)',  bd:'rgba(96,165,250,.25)'},
+    {k:'pago',     lbl:L.pago,     cor:'var(--green)', bg:'rgba(74,222,128,.07)',  bd:'rgba(74,222,128,.25)'},
   ];
   document.getElementById('st-summary').innerHTML = cfg.map(c=>{
     const on = statusFilter===c.k;
@@ -1343,7 +1396,7 @@ function setStatusFilter(s) {
 }
 
 function buildLancTabs() {
-  const txs = monthTx(cY,cM);
+  const txs = lancTxsTipo();
   const wrap = document.getElementById('lanc-tabs');
   if(!wrap) return;
   const contas = getContaList();
@@ -1370,9 +1423,9 @@ function setLancSort(s, el) {
 }
 
 function visiveisAtuais() {
-  let txs = [...monthTx(cY,cM)];
+  let txs = lancTxsTipo();
   if(lancFilter!=='all') txs = txs.filter(t=>t.conta===lancFilter);
-  if(statusFilter!=='all') txs = txs.filter(t=>t.type==='expense'&&statusOf(t)===statusFilter);
+  if(statusFilter!=='all') txs = txs.filter(t=>statusOf(t)===statusFilter);
   if(lancSort==='data')  txs.sort((a,b)=>b.date.localeCompare(a.date));
   if(lancSort==='maior') txs.sort((a,b)=>b.value-a.value);
   if(lancSort==='menor') txs.sort((a,b)=>a.value-b.value);
@@ -1384,22 +1437,21 @@ function applyLancList() {
   const txs = visiveisAtuais();
   const el = document.getElementById('l-txlist');
   el.innerHTML = txs.length ? txs.map(txRowHTML).join('') :
-    '<div class="empty"><div class="ei">📋</div><p>Nenhum lançamento encontrado.</p></div>';
+    `<div class="empty"><div class="ei">📋</div><p>Nenhuma ${lancTipo==='income'?'receita':'despesa'} encontrada.</p></div>`;
 }
 
 function txRowHTML(t) {
   const def = getContaDef(t.conta);
   const d = new Date(t.date+'T12:00:00');
   const ds = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
-  const isExp = t.type==='expense';
   const st = statusOf(t);
   const sel = selectedIds.has(t.id);
   const cat = catDef(t.type, catOf(t));
   return `<div class="txrow${sel?' sel':''}${st==='pago'?' paga':''}">
     <div class="tx-side" style="background:${def.cor}"></div>
-    ${isExp?`<div class="tx-chk${sel?' on':''}" onclick="toggleSel(${t.id})">
+    <div class="tx-chk${sel?' on':''}" onclick="toggleSel(${t.id})">
       <svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M2 6l3 3 5-5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>`:'<div style="width:19px;flex-shrink:0"></div>'}
+    </div>
     <div class="tx-info" onclick="abrirEditTx(${t.id})">
       <div class="tx-desc">${cat.emoji} ${t.desc}</div>
       <div class="tx-meta">
@@ -1411,7 +1463,7 @@ function txRowHTML(t) {
     </div>
     <div class="tx-right">
       <span class="tx-amt ${t.type==='income'?'i':'e'}">${t.type==='income'?'+':'-'}${fmt(t.value)}</span>
-      ${isExp?`<span class="stbadge ${st}" onclick="togglePagoTx(${t.id})" style="cursor:pointer">${ST_LABEL[st]}</span>`:''}
+      <span class="stbadge ${st}" onclick="togglePagoTx(${t.id})" style="cursor:pointer">${stLabel(t)}</span>
     </div>
   </div>`;
 }
@@ -1428,10 +1480,10 @@ function toggleSel(id) {
   applyLancList(); renderSelBar();
 }
 function selTudoVisivel() {
-  const exps = visiveisAtuais().filter(t=>t.type==='expense');
-  const allSel = exps.length && exps.every(t=>selectedIds.has(t.id));
-  if(allSel) exps.forEach(t=>selectedIds.delete(t.id));
-  else exps.forEach(t=>selectedIds.add(t.id));
+  const vis = visiveisAtuais();
+  const allSel = vis.length && vis.every(t=>selectedIds.has(t.id));
+  if(allSel) vis.forEach(t=>selectedIds.delete(t.id));
+  else vis.forEach(t=>selectedIds.add(t.id));
   applyLancList(); renderSelBar();
 }
 function limparSelecao() { selectedIds.clear(); applyLancList(); renderSelBar(); }
@@ -1443,6 +1495,7 @@ function renderSelBar() {
   const soma = sel.reduce((s,t)=>s+t.value,0);
   document.getElementById('sb-ct').textContent = sel.length+' selecionado(s) · soma automática';
   document.getElementById('sb-sum').textContent = fmt(soma);
+  document.getElementById('sb-pagar').textContent = lancTipo==='income' ? '✓ Receber' : '✓ Pagar';
   bar.classList.add('on');
 }
 
@@ -1539,7 +1592,9 @@ function updateGcPreview() {
   if(logo){ logo.style.background=gcCor; logo.textContent=nome[0].toUpperCase(); }
   const pn = document.getElementById('gc-prev-nome'); if(pn){pn.textContent=nome;pn.style.color=gcCor;}
   const ps = document.getElementById('gc-prev-sub'); if(ps) ps.textContent=sub;
-}// ═══════════════════════════════════════════
+}
+
+// ═══════════════════════════════════════════
 //  MODAL NOVO LANÇAMENTO
 // ═══════════════════════════════════════════
 let curTipo = 'e', curPag = 'unico', curFV = 'fixo', curCat = 'Outros';
@@ -1617,23 +1672,21 @@ function addTx() {
   if(!desc){alert('Informe uma descrição.');return;}
   if(!date){alert('Informe uma data.');return;}
   const base = { type:tipo, conta, desc, cat:curCat, classif:tipo==='income'?'RECEITA':'DESPESA',
-    natureza: tipo==='expense'?curFV:null, pago:false };
+    natureza: tipo==='expense'?curFV:null, pago:false, recOk:true };
   if(curPag==='parc') {
     const nparc = parseInt(document.getElementById('f-nparc').value)||1;
     const parcAtual = parseInt(document.getElementById('f-parc-atual').value)||1;
-    const sd = new Date(date+'T12:00:00');
+    const sid = genSerieId();
     for(let i=0;i<(nparc-parcAtual+1);i++) {
-      const d = new Date(sd); d.setMonth(d.getMonth()+i);
-      D.transactions.push({...base, id:genId(), value:val, date:d.toISOString().split('T')[0],
-        parcela:true, parcAtual:parcAtual+i, parcTotal:nparc});
+      D.transactions.push({...base, id:genId(), value:val, date:addMeses(date,i),
+        parcela:true, parcAtual:parcAtual+i, parcTotal:nparc, serieId:sid});
     }
   } else if(curPag==='rec') {
     const meses = parseInt(document.getElementById('f-rec-meses').value)||1;
-    const sd = new Date(date+'T12:00:00');
+    const sid = genSerieId();
     for(let i=0;i<meses;i++) {
-      const d = new Date(sd); d.setMonth(d.getMonth()+i);
-      D.transactions.push({...base, id:genId(), value:val, date:d.toISOString().split('T')[0],
-        parcela:false, recorrente:true});
+      D.transactions.push({...base, id:genId(), value:val, date:addMeses(date,i),
+        parcela:false, recorrente:true, serieId:sid});
     }
   } else {
     D.transactions.push({...base, id:genId(), value:val, date, parcela:false});
@@ -1644,9 +1697,75 @@ function addTx() {
 }
 
 // ═══════════════════════════════════════════
+//  SÉRIES (parcelados / recorrentes)
+// ═══════════════════════════════════════════
+function genSerieId() { return 's' + genId(); }
+function ehSerie(t) { return !!(t && (t.parcela || t.recorrente)); }
+function mesesEntre(a, b) { return (+b.slice(0,4) - +a.slice(0,4))*12 + (+b.slice(5,7) - +a.slice(5,7)); }
+function rotuloMes(iso) { return MS[+iso.slice(5,7)-1] + '/' + iso.slice(2,4); }
+function comDia(iso, dia) {
+  const y = +iso.slice(0,4), m = +iso.slice(5,7);
+  const ult = new Date(y, m, 0).getDate(); // último dia do mês (evita 31/fev)
+  return iso.slice(0,8) + String(Math.min(dia, ult)).padStart(2,'0');
+}
+// Soma n meses a uma data ISO mantendo o dia (limitado ao último dia do mês)
+function addMeses(iso, n) {
+  let y = +iso.slice(0,4), m = +iso.slice(5,7) - 1 + n;
+  y += Math.floor(m/12); m = ((m%12)+12)%12;
+  const ult = new Date(y, m+1, 0).getDate();
+  const dia = Math.min(+iso.slice(8,10), ult);
+  return y + '-' + String(m+1).padStart(2,'0') + '-' + String(dia).padStart(2,'0');
+}
+
+// Todos os lançamentos da mesma série.
+// Novos: pelo serieId. Antigos: tipo + descrição + conta
+// (parcelados: + total de parcelas e numeração coerente com o mês).
+function membrosSerie(t) {
+  if(!ehSerie(t)) return [t];
+  if(t.serieId) return D.transactions.filter(x => x.serieId === t.serieId);
+  const desc = (t.desc||'').trim().toUpperCase();
+  return D.transactions.filter(x => {
+    if(x.serieId) return false;
+    if(x.type !== t.type || x.conta !== t.conta) return false;
+    if((x.desc||'').trim().toUpperCase() !== desc) return false;
+    if(t.parcela) return !!x.parcela && x.parcTotal === t.parcTotal
+      && (x.parcAtual - t.parcAtual) === mesesEntre(t.date, x.date);
+    return !!x.recorrente && !x.parcela;
+  });
+}
+
+// Grava o serieId em toda a série — vínculo permanente, mesmo que desc/conta mudem depois
+function vincularSerie(t) {
+  if(!ehSerie(t) || t.serieId) return;
+  const sid = genSerieId();
+  membrosSerie(t).forEach(x => x.serieId = sid);
+}
+
+// O lançamento selecionado + os posteriores da mesma série (nunca os anteriores)
+function proximosDaSerie(t) {
+  return membrosSerie(t)
+    .filter(x => t.parcela ? x.parcAtual >= t.parcAtual : x.date >= t.date)
+    .sort((a,b) => a.date.localeCompare(b.date));
+}
+function alvosEscopo(t, escopo) {
+  return (escopo === 'prox' && ehSerie(t)) ? proximosDaSerie(t) : [t];
+}
+function textoEscopo(t, escopo, acao) {
+  const p = acao === 'excluir' ? 'excluíd' : 'alterad';
+  if(escopo === 'um') return t.parcela
+    ? `Só a parcela ${t.parcAtual}/${t.parcTotal} será ${p}a. As demais não mudam.`
+    : `Só o lançamento de ${rotuloMes(t.date)} será ${p}o. Os outros meses não mudam.`;
+  const lst = proximosDaSerie(t), ult = lst[lst.length-1];
+  const extra = acao === 'editar' ? ' O status (pago/em aberto) de cada mês é mantido.' : '';
+  return (t.parcela
+    ? `Parcelas ${t.parcAtual}/${t.parcTotal} até ${ult.parcAtual}/${t.parcTotal} serão ${p}as (${lst.length} lançamento(s)). As anteriores ficam como estão.`
+    : `${lst.length} lançamento(s), de ${rotuloMes(t.date)} até ${rotuloMes(ult.date)}, serão ${p}os. Os meses anteriores ficam como estão.`) + extra;
+}
+
+// ═══════════════════════════════════════════
 //  EDITAR / EXCLUIR LANÇAMENTO
 // ═══════════════════════════════════════════
-let _editFV = 'fixo', _editCat = 'Outros', _editPago = false;
+let _editFV = 'fixo', _editCat = 'Outros', _editPago = false, _editEscopo = 'um';
 
 function abrirEditTx(id) {
   const t = D.transactions.find(x=>x.id===id);
@@ -1666,20 +1785,26 @@ function abrirEditTx(id) {
   if(t.parcela) { badge.textContent = `Parcela ${t.parcAtual}/${t.parcTotal}`; badge.style.display='inline-block'; }
   else if(t.recorrente) { badge.textContent = 'Recorrente'; badge.style.display='inline-block'; }
   else badge.style.display='none';
-  const info = document.getElementById('edit-tx-info');
-  if(t.parcela || t.recorrente) {
-    info.style.display='block';
-    info.textContent = t.parcela
-      ? `✏️ Editando apenas a parcela ${t.parcAtual}/${t.parcTotal}. As demais não são afetadas.`
-      : `✏️ Editando apenas este mês da recorrência.`;
-  } else info.style.display='none';
+  document.getElementById('edit-escopo-row').style.display = ehSerie(t) ? 'block' : 'none';
+  setEditEscopo('um');
   document.getElementById('edit-tx-overlay').classList.add('on');
+}
+function setEditEscopo(e) {
+  _editEscopo = e;
+  document.getElementById('edit-esc-um').classList.toggle('on', e==='um');
+  document.getElementById('edit-esc-prox').classList.toggle('on', e==='prox');
+  const t = D.transactions.find(x => x.id === +document.getElementById('edit-tx-id').value);
+  const info = document.getElementById('edit-tx-info');
+  if(!t || !ehSerie(t)) { info.style.display = 'none'; return; }
+  info.style.display = 'block';
+  info.textContent = textoEscopo(t, e, 'editar');
 }
 function setEditTipo(t) {
   document.getElementById('edit-bt-exp').className = 'tbtn e'+(t==='e'?' on':'');
   document.getElementById('edit-bt-inc').className = 'tbtn i'+(t==='i'?' on':'');
   document.getElementById('edit-fv-row').style.display = t==='e'?'block':'none';
-  document.getElementById('edit-pago-row').style.display = t==='e'?'block':'none';
+  document.getElementById('edit-st-pago').textContent   = t==='i' ? '✅ Recebido'  : '✅ Pago';
+  document.getElementById('edit-st-aberto').textContent = t==='i' ? '⏳ A receber' : '⏳ Em aberto';
   _editCat = 'Outros';
   renderCatChips('edit-cats', t==='i'?'i':'e', _editCat, c=>_editCat=c);
 }
@@ -1704,12 +1829,25 @@ function salvarEditTx() {
   if(!desc){alert('Informe uma descrição.');return;}
   if(!date){alert('Informe uma data.');return;}
   const tipo = document.getElementById('edit-bt-inc').classList.contains('on')?'income':'expense';
-  t.value=val; t.desc=desc; t.date=date; t.type=tipo;
-  t.conta = document.getElementById('edit-tx-conta').value;
-  t.cat = _editCat;
-  t.classif = tipo==='income'?'RECEITA':'DESPESA';
-  t.natureza = tipo==='expense'?_editFV:null;
-  t.pago = tipo==='expense'?_editPago:false;
+  const conta = document.getElementById('edit-tx-conta').value;
+
+  vincularSerie(t);                          // vínculo gravado ANTES de alterar desc/conta
+  const alvos = alvosEscopo(t, _editEscopo); // só este, ou este + posteriores
+  const novoDia = +date.slice(8,10);
+  const mudouDia = date.slice(8,10) !== t.date.slice(8,10);
+
+  alvos.forEach(x => {
+    x.value = val; x.desc = desc; x.type = tipo; x.conta = conta; x.cat = _editCat;
+    x.classif = tipo==='income' ? 'RECEITA' : 'DESPESA';
+    x.natureza = tipo==='expense' ? _editFV : null;
+    x.recOk = true;
+    if(x.id === t.id) {
+      x.date = date;
+      x.pago = _editPago;
+    } else if(mudouDia) {
+      x.date = comDia(x.date, novoDia);       // mantém o mês de cada um, troca só o dia
+    }
+  });
   save();
   document.getElementById('edit-tx-overlay').classList.remove('on');
   reRenderActivePage();
@@ -1719,83 +1857,233 @@ function delTxFromEdit() {
   document.getElementById('edit-tx-overlay').classList.remove('on');
   delTx(id);
 }
+
+let _delId = null, _delEscopo = 'um';
 function delTx(id) {
   const t = D.transactions.find(x=>x.id===id);
   if(!t) return;
+  _delId = id;
   document.getElementById('del-desc').textContent = t.desc;
-  const dv = document.getElementById('del-val');
-  dv.textContent = (t.type==='income'?'+':'-')+fmt(t.value);
-  dv.style.color = t.type==='income'?'var(--green)':'var(--red)';
-  document.getElementById('del-confirm-btn').onclick = () => {
-    D.transactions = D.transactions.filter(x=>x.id!==id);
-    selectedIds.delete(id);
-    save(); reRenderActivePage(); renderSelBar();
-    document.getElementById('del-overlay').classList.remove('on');
-  };
+  document.getElementById('del-escopo-row').style.display = ehSerie(t) ? 'block' : 'none';
+  setDelEscopo('um');
+  document.getElementById('del-confirm-btn').onclick = confirmarDel;
   document.getElementById('del-overlay').classList.add('on');
 }
-
-// ═══════════════════════════════════════════
+function setDelEscopo(e) {
+  _delEscopo = e;
+  document.getElementById('del-esc-um').classList.toggle('on', e==='um');
+  document.getElementById('del-esc-prox').classList.toggle('on', e==='prox');
+  const t = D.transactions.find(x=>x.id===_delId);
+  if(!t) return;
+  const alvos = alvosEscopo(t, e);
+  const total = alvos.reduce((s,x)=>s+x.value, 0);
+  const dv = document.getElementById('del-val');
+  dv.textContent = (t.type==='income'?'+':'-') + fmt(total);
+  dv.style.color = t.type==='income'?'var(--green)':'var(--red)';
+  document.getElementById('del-esc-info').textContent = ehSerie(t) ? textoEscopo(t, e, 'excluir') : '';
+}
+function confirmarDel() {
+  const t = D.transactions.find(x=>x.id===_delId);
+  if(t) {
+    const ids = new Set(alvosEscopo(t, _delEscopo).map(x=>x.id));
+    D.transactions = D.transactions.filter(x=>!ids.has(x.id));
+    ids.forEach(i=>selectedIds.delete(i));
+    save(); reRenderActivePage(); renderSelBar();
+  }
+  document.getElementById('del-overlay').classList.remove('on');
+}
+  // ═══════════════════════════════════════════
 //  ABA ANÁLISE
 // ═══════════════════════════════════════════
-let anView = 'mes', anConta = 'all', anTipo = 'e', anAnoGrp = 'cat';
-let anDonutChart = null, anAnoDonutChart = null;
+const CAT_COLORS = ['#f87171','#fb923c','#fbbf24','#4ade80','#22d3ee','#60a5fa','#c084fc','#f472b6','#94A3B8','#e8d5b0','#a3e635','#2dd4bf'];
+const AN_TIP = { backgroundColor:'#1d1d20', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
+  titleColor:'#f0ede8', bodyColor:'#9e9a94', padding:10 };
+
+let anView = 'mes';      // 'mes' | 'ano'
+let anTipo = 'e';        // 'e' despesas | 'i' receitas
+let anGrp  = 'cat';      // 'cat' por categoria | 'conta' por conta
+let anSel  = null;       // categoria/conta selecionada no dashboard
+let anDonutChart = null, anLinhaChart = null;
+let _anCtx = null;       // dados do dashboard atual (lançamentos, fatias, total)
 
 function setAnView(v, el) {
-  anView = v;
+  anView = v; anSel = null;
   document.getElementById('an-sg-mes').classList.toggle('on',v==='mes');
   document.getElementById('an-sg-ano').classList.toggle('on',v==='ano');
   renderAnalise();
 }
-function setAnConta(c) { anConta = c; renderAnalise(); }
-function setAnTipo(t) { anTipo = t; renderAnalise(); }
-function setAnAnoGrp(g) { anAnoGrp = g; renderAnalise(); }
+function setAnTipo(t) { anTipo = t; anSel = null; renderAnalise(); }
+function setAnGrp(g)  { anGrp = g;  anSel = null; renderAnalise(); }
 
 function renderAnalise() {
   migratePagos(); initCats();
   if(anDonutChart) { anDonutChart.destroy(); anDonutChart = null; }
-  if(anAnoDonutChart) { anAnoDonutChart.destroy(); anAnoDonutChart = null; }
+  if(anLinhaChart) { anLinhaChart.destroy(); anLinhaChart = null; }
   if(anView==='mes') renderAnMes(); else renderAnAno();
 }
 
+// ── Dashboard interativo (comum ao mês e ao ano) ──
+function anChave(t) { return anGrp==='cat' ? catOf(t) : t.conta; }
+function anCor(k,i) { return anGrp==='conta' ? getContaDef(k).cor : CAT_COLORS[i%CAT_COLORS.length]; }
+function anNome(k, tipoTx) { return anGrp==='conta' ? esc(k) : catDef(tipoTx,k).emoji+' '+esc(k); }
+
+function anPrepararDonut(txs, anual) {
+  const tipoTx = anTipo==='e' ? 'expense' : 'income';
+  const doTipo = txs.filter(t=>t.type===tipoTx);
+  const by = {};
+  doTipo.forEach(t=>{ const k = anChave(t); by[k] = (by[k]||0) + t.value; });
+  const entries = Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const tot = doTipo.reduce((s,t)=>s+t.value, 0);
+  if(anSel && !entries.some(([k])=>k===anSel)) anSel = null;
+  _anCtx = { txs: doTipo, tipoTx, entries, tot, anual };
+  return _anCtx;
+}
+
+function anDonutBoxHTML(ctx, titulo) {
+  const { entries, tot, anual } = ctx;
+  const tipoLbl = anTipo==='e' ? 'Despesas' : 'Receitas';
+  const cor = anTipo==='e' ? 'var(--red)' : 'var(--green)';
+  return `<div class="chartbox">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:600;color:var(--text2)">${titulo}</span>
+      <div class="seg" style="margin:0;padding:2px;width:auto">
+        <button class="sg${anTipo==='e'?' on exp':''}" style="padding:5px 12px" onclick="setAnTipo('e')">Despesas</button>
+        <button class="sg${anTipo==='i'?' on inc':''}" style="padding:5px 12px" onclick="setAnTipo('i')">Receitas</button>
+      </div>
+    </div>
+    <div class="chips" style="margin-bottom:6px">
+      <span class="chip${anGrp==='cat'?' on':''}" onclick="setAnGrp('cat')">🏷 Por categoria</span>
+      <span class="chip${anGrp==='conta'?' on':''}" onclick="setAnGrp('conta')">💳 Por conta</span>
+    </div>
+    ${entries.length ? `
+    <div class="donut-wrap" style="height:210px">
+      <canvas id="an-donut"></canvas>
+      <div class="donut-center"><div class="dc-lbl">${tipoLbl}${anual?' '+cY:''}</div>
+      <div class="dc-val" style="color:${cor}">${fmtS(tot)}</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--text3);text-align:center;margin-top:8px">Toque numa fatia ou num item para ver os lançamentos</div>
+    <div class="leg-list" id="an-legend"></div>
+    <div id="an-detail"></div>` :
+    `<div class="empty" style="padding:20px"><p>Nenhuma ${anTipo==='e'?'despesa':'receita'} ${anual?'em '+cY:'neste mês'}.</p></div>`}
+  </div>`;
+}
+
+function anRenderLegenda() {
+  const el = document.getElementById('an-legend');
+  if(!el || !_anCtx) return;
+  const { entries, tot, tipoTx } = _anCtx;
+  el.innerHTML = entries.map(([k,v],i)=>{
+    const pct = tot>0 ? (v/tot*100).toFixed(1) : '0.0';
+    return `<div class="leg-row${anSel===k?' on':''}" onclick="anSelIdx(${i})">
+      <div class="leg-dot" style="background:${anCor(k,i)}"></div>
+      <span class="leg-name">${anNome(k,tipoTx)}</span>
+      <span class="leg-val">${fmt(v)}</span>
+      <span class="leg-pct">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+function anSelIdx(i) {
+  if(!_anCtx || !_anCtx.entries[i]) return;
+  const k = _anCtx.entries[i][0];
+  anSel = anSel===k ? null : k;
+  anRenderLegenda(); anRenderDetalhe(); anDestacarFatia();
+  if(anSel) {
+    const d = document.getElementById('an-detail');
+    if(d) d.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+}
+
+function anDestacarFatia() {
+  if(!anDonutChart || !_anCtx) return;
+  anDonutChart.data.datasets[0].offset = _anCtx.entries.map(([k])=>k===anSel?12:0);
+  anDonutChart.update();
+}
+
+function anLinhaTx(t) {
+  const st = statusOf(t);
+  const d = t.date.slice(8,10)+'/'+t.date.slice(5,7);
+  const meta = anGrp==='cat'
+    ? contaDot(getContaDef(t.conta),12)+' <span>'+esc(t.conta)+'</span>'
+    : '<span>'+catDef(t.type,catOf(t)).emoji+' '+esc(catOf(t))+'</span>';
+  return `<div onclick="abrirEditTx(${t.id})" style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer">
+    <span style="font-size:13px;flex-shrink:0">${txEmoji(t)}</span>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.desc)}${t.parcela?' <span class="badge parc">'+t.parcAtual+'/'+t.parcTotal+'</span>':''}${t.recorrente?' <span class="badge parc">🔁</span>':''}</div>
+      <div class="tx-meta">${meta}<span>· ${d}</span></div>
+    </div>
+    <span class="stbadge ${st}">${stLabel(t)}</span>
+    <span style="font-size:12px;font-family:'DM Mono',monospace;font-weight:600;flex-shrink:0;color:${t.type==='income'?'var(--green)':'var(--text)'}">${t.type==='income'?'+':'-'}${fmt(t.value)}</span>
+  </div>`;
+}
+
+function anRenderDetalhe() {
+  const el = document.getElementById('an-detail');
+  if(!el) return;
+  if(!anSel || !_anCtx) { el.innerHTML = ''; return; }
+  const { txs, tipoTx, anual, entries } = _anCtx;
+  const lst = txs.filter(t => anChave(t) === anSel);
+  const total = lst.reduce((s,t)=>s+t.value, 0);
+  const sinal = tipoTx==='income' ? '+' : '-';
+  const corV = tipoTx==='income' ? 'var(--green)' : 'var(--red)';
+  const cor = anCor(anSel, entries.findIndex(([k])=>k===anSel));
+  let corpo = '';
+  if(anual) {
+    for(let m=0;m<12;m++) {
+      const doMes = lst.filter(t=>+t.date.slice(5,7)===m+1).sort((a,b)=>b.value-a.value);
+      if(!doMes.length) continue;
+      const sub = doMes.reduce((s,t)=>s+t.value, 0);
+      corpo += `<div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 2px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">
+          <span>${MONTHS[m]}</span><span style="font-family:'DM Mono',monospace">${sinal}${fmt(sub)}</span>
+        </div>` + doMes.map(anLinhaTx).join('');
+    }
+  } else {
+    corpo = lst.slice().sort((a,b)=>b.value-a.value).map(anLinhaTx).join('');
+  }
+  el.innerHTML = `<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+      <div class="leg-dot" style="background:${cor}"></div>
+      <span style="font-size:12px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${anNome(anSel,tipoTx)}</span>
+      <span style="font-size:12px;font-family:'DM Mono',monospace;font-weight:700;color:${corV}">${sinal}${fmt(total)}</span>
+    </div>
+    <div style="font-size:10px;color:var(--text3);margin-bottom:4px">${lst.length} lançamento(s) · ${anual?'ano de '+cY:MONTHS[cM]+' '+cY} · toque para editar</div>
+    ${corpo}
+  </div>`;
+}
+
+function anCriarDonut() {
+  const el = document.getElementById('an-donut');
+  if(!el || !_anCtx || !_anCtx.entries.length) return;
+  const { entries, tot } = _anCtx;
+  anDonutChart = new Chart(el, {
+    type:'doughnut',
+    data:{ labels: entries.map(([k])=>k),
+      datasets:[{ data: entries.map(([,v])=>v),
+        backgroundColor: entries.map(([k],i)=>anCor(k,i)+'CC'),
+        offset: entries.map(([k])=>k===anSel?12:0),
+        borderColor:'#151517', borderWidth:3, hoverOffset:6 }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'68%',
+      plugins:{ legend:{display:false},
+        tooltip:{ ...AN_TIP, callbacks:{ label:c=>' '+fmt(c.raw)+' ('+(tot>0?(c.raw/tot*100).toFixed(1):'0')+'%)' } } },
+      onClick:(e, els)=>{ if(els.length) anSelIdx(els[0].index); } }
+  });
+  anRenderLegenda();
+  anRenderDetalhe();
+}
+
+// ── Visão MÊS ──
 function renderAnMes() {
-  let txs = monthTx(cY,cM);
-  if(anConta!=='all') txs = txs.filter(t=>t.conta===anConta);
+  const txs = monthTx(cY,cM);
   const inc = sumInc(txs), exp = sumExp(txs), res = inc-exp;
   const margem = inc>0 ? res/inc*100 : 0;
   const resColor = res>=0?'var(--green)':'var(--red)';
-  const contas = getContaList();
-  const allTxsMes = monthTx(cY,cM);
-
-  // chips de conta
-  let chips = `<div class="ftab${anConta==='all'?' on':''}" onclick="setAnConta('all')">Todas</div>`;
-  contas.forEach(c=>{
-    if(!allTxsMes.some(t=>t.conta===c.nome)) return;
-    const on = anConta===c.nome;
-    chips += `<div class="ftab${on?' on':''}" onclick="setAnConta('${esc(c.nome)}')"
-      style="${on?`border-color:${c.cor};color:${c.cor};background:${contaBg(c.cor)}`:''}">${contaDot(c,14)} ${c.nome}</div>`;
-  });
-
-  // dados por categoria
-  const tipoTx = anTipo==='e'?'expense':'income';
-  const totTipo = anTipo==='e'?exp:inc;
-  const byCat = {};
-  txs.filter(t=>t.type===tipoTx).forEach(t=>{ const c=catOf(t); byCat[c]=(byCat[c]||0)+t.value; });
-  const catEntries = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  const CAT_COLORS = ['#f87171','#fb923c','#fbbf24','#4ade80','#22d3ee','#60a5fa','#c084fc','#f472b6','#94A3B8','#e8d5b0','#a3e635','#2dd4bf'];
-
-  // barras por conta (sempre do mês todo, ignora filtro de conta)
-  const byConta = {};
-  allTxsMes.filter(t=>t.type===tipoTx).forEach(t=>{ byConta[t.conta]=(byConta[t.conta]||0)+t.value; });
-  const contaEntries = Object.entries(byConta).sort((a,b)=>b[1]-a[1]);
-  const maxConta = Math.max(...contaEntries.map(e=>e[1]),1);
-  const totContas = contaEntries.reduce((s,e)=>s+e[1],0);
+  const ctx = anPrepararDonut(txs, false);
+  const titulo = (anTipo==='e'?'Gastos':'Entradas')+' de '+MONTHS[cM]+(anGrp==='cat'?' · por categoria':' · por conta');
 
   document.getElementById('an-content').innerHTML = `
-    <div class="ftabs">${chips}</div>
     <div class="an-res" style="background:${res>=0?'rgba(74,222,128,.06)':'rgba(248,113,113,.06)'};border-color:${res>=0?'rgba(74,222,128,.22)':'rgba(248,113,113,.22)'}">
       <div>
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:${resColor};opacity:.8">Resultado do mês${anConta!=='all'?' · '+anConta:''}</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:${resColor};opacity:.8">Resultado do mês</div>
         <div style="font-size:26px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:-1.2px;color:${resColor}">${res>=0?'+':''}${fmt(res)}</div>
         <div style="font-size:10px;color:var(--text3);margin-top:3px">Margem ${margem.toFixed(1)}%</div>
       </div>
@@ -1804,121 +2092,87 @@ function renderAnMes() {
         <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--red);margin-top:4px">↓ ${fmt(exp)}</div>
       </div>
     </div>
-    <div class="chartbox">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <span style="font-size:12px;font-weight:600;color:var(--text2)">Por categoria</span>
-        <div class="seg" style="margin:0;padding:2px;width:auto">
-          <button class="sg${anTipo==='e'?' on':''}" style="padding:5px 12px" onclick="setAnTipo('e')">Despesas</button>
-          <button class="sg${anTipo==='i'?' on':''}" style="padding:5px 12px" onclick="setAnTipo('i')">Receitas</button>
-        </div>
-      </div>
-      ${catEntries.length?`
-      <div class="donut-wrap" style="height:200px">
-        <canvas id="an-donut"></canvas>
-        <div class="donut-center"><div class="dc-lbl">${anTipo==='e'?'Despesas':'Receitas'}</div>
-        <div class="dc-val" style="color:${anTipo==='e'?'var(--red)':'var(--green)'}">${fmtS(totTipo)}</div></div>
-      </div>
-      <div class="leg-list" id="an-cat-legend">
-        ${catEntries.map(([c,v],i)=>{
-          const cd = catDef(tipoTx,c);
-          const pct = totTipo>0?(v/totTipo*100).toFixed(1):'0.0';
-          return `<div class="leg-row">
-            <div class="leg-dot" style="background:${CAT_COLORS[i%CAT_COLORS.length]}"></div>
-            <span class="leg-name">${cd.emoji} ${c}</span>
-            <span class="leg-val">${fmt(v)}</span>
-            <span class="leg-pct">${pct}%</span>
-          </div>`;
-        }).join('')}
-      </div>`:
-      `<div class="empty" style="padding:20px"><p>Nenhum lançamento para analisar.</p></div>`}
-    </div>
-    <div class="chartbox">
-      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px">${anTipo==='e'?'Despesas':'Receitas'} por conta</div>
-      ${contaEntries.length?contaEntries.map(([c,v])=>{
-        const def = getContaDef(c);
-        const w = Math.round(v/maxConta*100);
-        const pct = totContas>0?(v/totContas*100).toFixed(0):'0';
-        return `<div class="an-row" style="cursor:pointer" onclick="setAnConta('${esc(c)}')">
-          ${contaDot(def,16)}
-          <span style="font-size:12px;font-weight:600;width:92px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${anConta===c?def.cor:'var(--text)'}">${c}</span>
-          <div class="an-bar-wrap"><div class="an-bar" style="width:${w}%;background:${def.cor}"></div></div>
-          <span style="font-size:11px;font-family:'DM Mono',monospace;flex-shrink:0">${fmt(v)}</span>
-          <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);width:30px;text-align:right;flex-shrink:0">${pct}%</span>
-        </div>`;
-      }).join(''):'<div class="empty" style="padding:16px"><p>Sem dados.</p></div>'}
-    </div>
-    ${renderAnTabela()}`;
+    ${anDonutBoxHTML(ctx, titulo)}`;
 
-  if(catEntries.length) {
-    if(anDonutChart) { anDonutChart.destroy(); anDonutChart=null; }
-    const ctx = document.getElementById('an-donut');
-    anDonutChart = new Chart(ctx, {
-      type:'doughnut',
-      data:{ labels:catEntries.map(([c])=>c),
-        datasets:[{ data:catEntries.map(([,v])=>v),
-          backgroundColor:catEntries.map((_,i)=>CAT_COLORS[i%CAT_COLORS.length]+'CC'),
-          borderColor:'#151517', borderWidth:3, hoverOffset:6 }] },
-      options:{ responsive:true, maintainAspectRatio:false, cutout:'68%',
-        plugins:{ legend:{display:false},
-          tooltip:{ backgroundColor:'#1d1d20', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
-            titleColor:'#f0ede8', bodyColor:'#9e9a94', padding:10,
-            callbacks:{ label:c=>' '+fmt(c.raw)+' ('+(totTipo>0?(c.raw/totTipo*100).toFixed(1):'0')+'%)' } } } }
-    });
-  }
+  anCriarDonut();
 }
 
-function renderAnTabela() {
-  // Resultado mês a mês + acumulado do ano selecionado
-  let rows = '', acum = 0, temDados = false;
+// ── Visão ANO: evolução mês a mês (resultado + acumulado) ──
+function anDadosAno() {
+  const meses = [];
+  let acum = 0;
   for(let m=0;m<12;m++) {
-    const mTxs = monthTx(cY,m);
-    const mi = sumInc(mTxs), me = sumExp(mTxs), r = mi-me;
-    if(mi===0&&me===0) continue;
-    temDados = true; acum += r;
-    const rc = r>=0?'var(--green)':'var(--red)';
-    const ac = acum>=0?'var(--green)':'var(--red)';
-    const isCur = m===cM;
-    rows += `<div class="an-tbl-row" style="${isCur?'background:rgba(232,213,176,.05);border-radius:6px':''}">
-      <span style="font-family:'DM Sans',sans-serif;font-weight:${isCur?'700':'500'};color:${isCur?'var(--accent)':'var(--text2)'};text-transform:capitalize">${MS[m]}</span>
-      <span style="color:var(--green);text-align:right">${mi>0?'+'+fmtS(mi):'—'}</span>
-      <span style="color:var(--red);text-align:right">${me>0?'-'+fmtS(me):'—'}</span>
-      <span style="color:${rc};text-align:right">${r>=0?'+':''}${fmtS(r)}</span>
-      <span style="color:${ac};text-align:right;font-weight:700">${acum>=0?'+':''}${fmtS(acum)}</span>
-    </div>`;
+    const t = monthTx(cY,m);
+    const i = sumInc(t), e = sumExp(t), r = i-e;
+    acum += r;
+    meses.push({ m, i, e, r, acum, tem: t.length>0 });
   }
-  if(!temDados) return '';
+  return meses;
+}
+
+function anEvolucaoHTML(meses) {
+  const com = meses.filter(x=>x.tem);
+  const melhor = com.reduce((a,b)=>b.r>a.r?b:a, com[0]);
+  const pior   = com.reduce((a,b)=>b.r<a.r?b:a, com[0]);
+  const fim = meses[11].acum;
+  const card = (lbl, val, sub) => `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:10px;text-align:center">
+      <div style="font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:4px">${lbl}</div>
+      <div style="font-size:12px;font-family:'DM Mono',monospace;font-weight:700;color:${val>=0?'var(--green)':'var(--red)'}">${val>=0?'+':''}${fmtS(val)}</div>
+      <div style="font-size:9px;color:var(--text3);margin-top:2px">${sub}</div>
+    </div>`;
   return `<div class="chartbox">
-    <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Resultado mês a mês · ${cY}</div>
-    <div class="an-tbl-head"><span>Mês</span><span style="text-align:right">Receita</span><span style="text-align:right">Despesa</span><span style="text-align:right">Resultado</span><span style="text-align:right">Acumulado</span></div>
-    ${rows}
+    <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px">📈 Evolução mês a mês · ${cY}</div>
+    <div class="evo-wrap"><canvas id="an-linha"></canvas></div>
+    <div style="font-size:10px;color:var(--text3);text-align:center;margin-top:8px">Toque num mês para ver receita, despesa, resultado e acumulado</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
+      ${card('Melhor mês', melhor.r, MONTHS[melhor.m])}
+      ${card('Pior mês', pior.r, MONTHS[pior.m])}
+      ${card('Acumulado', fim, 'fim de '+cY)}
+    </div>
   </div>`;
 }
 
-// ═══════════════════════════════════════════
-//  ANÁLISE — VISÃO ANO & ORÇAMENTO
-// ═══════════════════════════════════════════
+function anCriarLinha(meses) {
+  const el = document.getElementById('an-linha');
+  if(!el) return;
+  const res = meses.map(x=>x.r), ac = meses.map(x=>x.acum);
+  anLinhaChart = new Chart(el, {
+    type:'line',
+    data:{ labels: MS.map(s=>s[0].toUpperCase()+s.slice(1)),
+      datasets:[
+        { label:'Resultado do mês', data:res, borderColor:'#F97316', backgroundColor:'rgba(249,115,22,.10)',
+          fill:false, tension:.35, borderWidth:2,
+          pointRadius: meses.map(x=>x.m===cM?5:3),
+          pointBackgroundColor: res.map(v=>v>=0?'#4ade80':'#f87171'), pointBorderColor:'#151517' },
+        { label:'Acumulado', data:ac, borderColor:'#60a5fa', backgroundColor:'rgba(96,165,250,.08)',
+          fill:'origin', tension:.35, borderWidth:2, borderDash:[5,4],
+          pointRadius:2, pointBackgroundColor:'#60a5fa' } ] },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{labels:{color:'#9e9a94',font:{family:'DM Sans',size:11},boxWidth:10}},
+        tooltip:{ ...AN_TIP, callbacks:{
+          title: items => MONTHS[items[0].dataIndex]+' '+cY,
+          label: c => ' '+c.dataset.label+': '+(c.raw>=0?'+':'')+fmt(c.raw),
+          afterBody: items => { const x = meses[items[0].dataIndex]; return ['', ' ↑ Receita: '+fmt(x.i), ' ↓ Despesa: '+fmt(x.e)]; } } } },
+      scales:{
+        x:{ grid:{color:'rgba(255,255,255,.04)'}, ticks:{color:'#5c5855',font:{family:'DM Sans',size:10}} },
+        y:{ grid:{ color: c => (c.tick && c.tick.value===0) ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.04)' },
+          ticks:{color:'#5c5855',font:{family:'DM Mono',size:10}, callback:v=>fmtS(v)} } } }
+  });
+}
+
+// ── Visão ANO & ORÇAMENTO ──
 function renderAnAno() {
   const txs = yearTx(cY);
   const inc = sumInc(txs), exp = sumExp(txs), res = inc-exp;
   const resColor = res>=0?'var(--green)':'var(--red)';
   const hoje = todayISO();
-  const CAT_COLORS = ['#f87171','#fb923c','#fbbf24','#4ade80','#22d3ee','#60a5fa','#c084fc','#f472b6','#94A3B8','#e8d5b0','#a3e635','#2dd4bf'];
-
   const tipoTx = anTipo==='e'?'expense':'income';
   const totTipo = tipoTx==='expense'?exp:inc;
-  const tipoLbl = anTipo==='e'?'Despesas':'Receitas';
 
-  // Donut do ano — agrupado por categoria OU por conta
-  const byKey = {};
-  txs.filter(t=>t.type===tipoTx).forEach(t=>{
-    const k = anAnoGrp==='cat' ? catOf(t) : t.conta;
-    byKey[k]=(byKey[k]||0)+t.value;
-  });
-  const entries = Object.entries(byKey).sort((a,b)=>b[1]-a[1]);
-  const corDe = (k,i) => anAnoGrp==='conta' ? getContaDef(k).cor : CAT_COLORS[i%CAT_COLORS.length];
-  const emojiDe = k => anAnoGrp==='conta' ? '' : (catDef(tipoTx,k).emoji+' ');
+  const ctx = anPrepararDonut(txs, true);
+  const titulo = (anTipo==='e'?'Gastos':'Entradas')+' de '+cY+(anGrp==='cat'?' · por categoria':' · por conta');
 
-    // Top 5 — agrupa itens repetidos (parcelas/recorrências) e soma o total do ano
+  // Top 5 — agrupa itens repetidos (parcelas/recorrências) e soma o total do ano
   const grp = {};
   txs.filter(t=>t.type===tipoTx).forEach(t=>{
     const k = t.desc.toUpperCase()+'|'+t.conta;
@@ -1943,6 +2197,9 @@ function renderAnAno() {
   const resReal = sumInc(realizado)-sumExp(realizado);
   const resFut = sumInc(futuro)-sumExp(futuro);
 
+  const meses = anDadosAno();
+  const temAno = meses.some(x=>x.tem);
+
   document.getElementById('an-content').innerHTML = `
     <div class="an-res" style="background:${res>=0?'rgba(74,222,128,.06)':'rgba(248,113,113,.06)'};border-color:${res>=0?'rgba(74,222,128,.22)':'rgba(248,113,113,.22)'}">
       <div>
@@ -1965,38 +2222,9 @@ function renderAnAno() {
         <div style="font-size:16px;font-weight:700;font-family:'DM Mono',monospace;color:${resFut>=0?'var(--green)':'var(--red)'}">${resFut>=0?'+':''}${fmt(resFut)}</div>
       </div>
     </div>
-    <div class="chartbox">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap">
-        <span style="font-size:12px;font-weight:600;color:var(--text2)">Maiores ${anTipo==='e'?'gastos':'entradas'} de ${cY}</span>
-        <div class="seg" style="margin:0;padding:2px;width:auto">
-          <button class="sg${anTipo==='e'?' on':''}" style="padding:5px 12px" onclick="setAnTipo('e')">Despesas</button>
-          <button class="sg${anTipo==='i'?' on':''}" style="padding:5px 12px" onclick="setAnTipo('i')">Receitas</button>
-        </div>
-      </div>
-      <div class="chips" style="margin-bottom:6px">
-        <span class="chip${anAnoGrp==='cat'?' on':''}" onclick="setAnAnoGrp('cat')">🏷 Por categoria</span>
-        <span class="chip${anAnoGrp==='conta'?' on':''}" onclick="setAnAnoGrp('conta')">💳 Por conta</span>
-      </div>
-      ${entries.length?`
-      <div class="donut-wrap" style="height:210px">
-        <canvas id="an-ano-donut"></canvas>
-        <div class="donut-center"><div class="dc-lbl">${tipoLbl} ${cY}</div>
-        <div class="dc-val" style="color:${anTipo==='e'?'var(--red)':'var(--green)'}">${fmtS(totTipo)}</div></div>
-      </div>
-      <div class="leg-list">
-        ${entries.map(([k,v],i)=>{
-          const pct = totTipo>0?(v/totTipo*100).toFixed(1):'0.0';
-          return `<div class="leg-row">
-            <div class="leg-dot" style="background:${corDe(k,i)}"></div>
-            <span class="leg-name">${emojiDe(k)}${k}</span>
-            <span class="leg-val">${fmt(v)}</span>
-            <span class="leg-pct">${pct}%</span>
-          </div>`;
-        }).join('')}
-      </div>`:
-      `<div class="empty" style="padding:20px"><p>Nenhum lançamento em ${cY}.</p></div>`}
-    </div>
-        ${top5.length?`
+    ${temAno ? anEvolucaoHTML(meses) : ''}
+    ${anDonutBoxHTML(ctx, titulo)}
+    ${top5.length?`
     <div class="chartbox">
       <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">🏆 Onde o dinheiro ${anTipo==='e'?'mais foi':'mais entrou'} em ${cY} <span style="font-weight:400;color:var(--text3)">· total anual por item</span></div>
       ${top5.map((g,i)=>{
@@ -2030,27 +2258,12 @@ function renderAnAno() {
       </div>
       <button onclick="abrirFixosModal(${cY})" style="background:var(--adim);border:1px solid rgba(251,191,36,.4);border-radius:var(--rs);padding:9px 16px;color:var(--amber);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%">Ver e copiar fixos de ${cY-1} → ${cY}</button>
     </div>`:''}
-    ${renderAnTabela()}
     <button onclick="abrirModalBalanco()" class="cfg-btn" style="margin-top:4px">
       <span class="cfg-ico">📦</span><div style="flex:1"><div>Fechar balanço de ${cY}</div><div class="cfg-sub">Exporta relatório HTML — nada é apagado</div></div>
     </button>`;
 
-  if(entries.length) {
-    if(anAnoDonutChart) { anAnoDonutChart.destroy(); anAnoDonutChart=null; }
-    const ctx = document.getElementById('an-ano-donut');
-    anAnoDonutChart = new Chart(ctx, {
-      type:'doughnut',
-      data:{ labels:entries.map(([k])=>k),
-        datasets:[{ data:entries.map(([,v])=>v),
-          backgroundColor:entries.map(([k],i)=>corDe(k,i)+'CC'),
-          borderColor:'#151517', borderWidth:3, hoverOffset:6 }] },
-      options:{ responsive:true, maintainAspectRatio:false, cutout:'68%',
-        plugins:{ legend:{display:false},
-          tooltip:{ backgroundColor:'#1d1d20', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
-            titleColor:'#f0ede8', bodyColor:'#9e9a94', padding:10,
-            callbacks:{ label:c=>' '+fmt(c.raw)+' ('+(totTipo>0?(c.raw/totTipo*100).toFixed(1):'0')+'%)' } } } }
-    });
-  }
+  if(temAno) anCriarLinha(meses);
+  anCriarDonut();
 }
 
 function getFixosCandidatos(ano) {
@@ -2086,9 +2299,11 @@ function criarFixosSelecionados() {
     const t = cands[+chk.dataset.i];
     if(!t) return;
     const dia = Math.min(parseInt(t.date.slice(8,10))||5, 28);
+    const sid = genSerieId();
     for(let m=0;m<12;m++) {
       D.transactions.push({ id:genId(), type:'expense', conta:t.conta, desc:t.desc,
         cat:catOf(t), classif:'DESPESA', natureza:'fixo', pago:false, recorrente:true, parcela:false,
+        serieId:sid, recOk:true,
         value:t.value, date: _fixosAno+'-'+String(m+1).padStart(2,'0')+'-'+String(dia).padStart(2,'0') });
       criados++;
     }
@@ -2145,8 +2360,7 @@ function delCat(tp, nome) {
   D.categorias[tp] = D.categorias[tp].filter(c=>c.nome!==nome);
   save(); renderCatLists();
 }
-
-// ═══════════════════════════════════════════
+  // ═══════════════════════════════════════════
 //  FECHAR BALANÇO / RELATÓRIO
 // ═══════════════════════════════════════════
 let balPeriodo = 'ano';
